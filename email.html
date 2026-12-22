@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Email Marketing | Wadi Alhuroof Translation Services</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/email.css">
+</head>
+<body class="locked">
+  <div class="gate">
+    <div class="gate-card">
+      <img src="assets/logo.png" alt="" class="gate-logo">
+      <h1>Wadi Alhuroof</h1>
+      <p class="gate-sub">Email marketing &ndash; team access only</p>
+      <p id="gateLoading" class="gate-msg">Loading&hellip;</p>
+      <form id="loginForm" hidden>
+        <label class="field"><span>Email</span><input type="email" id="loginEmail" autocomplete="username" required></label>
+        <label class="field"><span>Password</span><input type="password" id="loginPassword" autocomplete="current-password" required></label>
+        <button type="submit" class="btn solid">Sign in</button>
+        <p id="loginError" class="gate-error" role="alert"></p>
+      </form>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/logo.png" alt="" class="brand-logo">
+      <div><strong>Wadi Alhuroof</strong><span>Email Marketing</span></div>
+    </div>
+    <div class="top-actions">
+      <span class="user" id="userEmail"></span>
+      <a class="btn ghost" href="index.html">Invoices</a>
+      <button type="button" class="btn ghost" id="btnNew">+ New client</button>
+      <button type="button" class="btn" id="btnSave">Save client</button>
+      <button type="button" class="btn ghost" id="btnSignOut">Sign out</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel">
+      <fieldset id="editor">
+        <section class="card">
+          <h2>B2B client</h2>
+          <label class="field"><span>Company name</span><input type="text" id="name" placeholder="e.g. ABC Legal Consultants"></label>
+          <label class="field"><span>Email list (one per line: name, email)</span>
+            <textarea id="contacts" rows="6" placeholder="Ahmed, ahmed@example.com"></textarea></label>
+          <label class="field"><span>Or import a CSV file</span><input type="file" id="file" accept=".csv,.txt,text/csv,text/plain"></label>
+        </section>
+        <section class="card">
+          <h2>Topic and message</h2>
+          <label class="field"><span>Template</span><select id="preset"></select></label>
+          <label class="field"><span>Language</span><select id="lang"><option value="en">English</option><option value="ar">Arabic</option></select></label>
+          <label class="field"><span>Subject (topic)</span><input type="text" id="subject"></label>
+          <label class="field"><span>Heading</span><input type="text" id="heading"></label>
+          <label class="field"><span>Message</span><textarea id="message" rows="9"></textarea></label>
+          <label class="field"><span>WhatsApp button text</span><input type="text" id="button"></label>
+          <p class="hint"><b>{name}</b> and <b>{company}</b> are replaced for each contact.</p>
+        </section>
+      </fieldset>
+      <section class="card">
+        <h2>Send</h2>
+        <p id="counts" class="summary-line"></p>
+        <div class="mini-actions">
+          <button type="button" class="btn small" id="btnTest">Send test to me</button>
+          <button type="button" class="btn small send" id="btnSend">Send to list</button>
+          <button type="button" class="btn small" id="btnStop" hidden>Stop</button>
+        </div>
+        <p id="progress" class="hint" role="status"></p>
+      </section>
+      <section class="card"><h2>Saved clients</h2><ul id="clientList" class="history"></ul></section>
+      <section class="card">
+        <h2>Unsubscribed</h2>
+        <label class="field"><span>Email address</span><input type="email" id="optout"></label>
+        <button type="button" class="btn small" id="btnOptout">Never email this address</button>
+        <p class="hint" id="optCount"></p>
+      </section>
+    </aside>
+
+    <section class="preview">
+      <div class="card">
+        <h2>Preview</h2>
+        <p class="subject-line">Subject: <b id="previewSubject"></b></p>
+        <iframe id="preview" title="Email preview" sandbox></iframe>
+      </div>
+      <div class="card"><h2>Sent history for this client</h2><ul id="sentLog" class="history"></ul></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="js/email.js"></script>
+</body>
+</html>

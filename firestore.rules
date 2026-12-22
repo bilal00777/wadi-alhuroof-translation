@@ -16,6 +16,18 @@ service cloud.firestore {
         ];
     }
 
+    match /mkt_clients/{docId} {
+      allow read, write: if isTeam();
+    }
+
+    match /mkt_log/{docId} {
+      allow read, write: if isTeam();
+    }
+
+    match /mkt_optout/{docId} {
+      allow read, write: if isTeam();
+    }
+
     match /documents/{docId} {
       allow read, write: if isTeam();
     }

@@ -103,3 +103,31 @@ export async function bumpCounter(type, n) {
     if (n > cur) tx.set(ref, { [type]: n }, { merge: true });
   });
 }
+
+/* ---------- Email marketing ---------- */
+export async function getIdToken() {
+  const m = await load();
+  return m.authInst.currentUser.getIdToken();
+}
+
+export function watchCollection(name, onData, onError) {
+  let unsub = () => {};
+  let cancelled = false;
+  load().then((m) => {
+    if (cancelled) return;
+    unsub = m.store.onSnapshot(m.store.collection(m.db, name),
+      (snap) => onData(snap.docs.map((d) => ({ ...d.data(), id: d.id }))),
+      (err) => onError && onError(err));
+  }).catch((e) => onError && onError(e));
+  return () => { cancelled = true; unsub(); };
+}
+
+export async function setItem(name, id, data) {
+  const m = await load();
+  await m.store.setDoc(m.store.doc(m.db, name, id), data);
+}
+
+export async function removeItem(name, id) {
+  const m = await load();
+  await m.store.deleteDoc(m.store.doc(m.db, name, id));
+}
